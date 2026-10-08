@@ -1,0 +1,28 @@
+[package]
+name = "cycler-report"
+version = "0.1.0"
+entrypoint = "theme/cycler.typ"
+authors = ["Niko Savola <@nikosavola>"]
+license = "MIT AND MIT-0"
+description = "Reports and homework with a running header and a matplotlib-style color cycle"
+repository = "https://github.com/nikosavola/typst-report-template"
+keywords = [
+  "report",
+  "homework",
+  "assignment",
+  "article",
+  "cycler",
+  "matplotlib",
+  "fivethirtyeight",
+  "mermaid",
+  "callout",
+  "pdf-a",
+]
+categories = ["report", "visualization"]
+exclude = ["/example"]
+compiler = "0.15.0"
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
