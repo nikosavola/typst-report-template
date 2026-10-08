@@ -2,6 +2,7 @@
 #import "@preview/cetz:0.5.2"
 #import "@preview/physica:0.9.8": hbar, ket
 #import "../../theme/cycler.typ": cycle, ink, ink-light, text-color
+#import "../lang.typ": tr
 
 // Phase in radians to cm, and energy in units of E_J to cm.
 #let sx = 1.0
@@ -37,7 +38,7 @@
   line((2.3, 2.25), (1.6, 1.55), stroke: 1.5pt + j)
   line((1.95, 1.55), (1.95, bottom), stroke: 1.2pt + j)
   label((1.95, 0.05), text(fill: text-color(j), $E_J$))
-  label((1.3, 4.0), [Circuit])
+  label((1.3, 4.0), tr[Circuit][Piiri])
 
   line((3.0, 1.9), (3.8, 1.9), stroke: 1pt + ink-light, mark: (end: "stealth", fill: ink-light))
 
@@ -81,7 +82,7 @@
       anchor: "east",
     )
   }
-  label(at(0, 2.2), [Potential $-E_J cos phi$])
+  label(at(0, 2.2), tr[Potential][Potentiaali] + [ $-E_J cos phi$])
 
   // Callout: the anharmonicity that makes the lowest two levels a qubit.
   let bx = x0 + calc.pi * sx + 1.0
@@ -92,8 +93,11 @@
     fill: cycle.blue.transparentize(90%),
     stroke: 0.7pt + cycle.blue,
   )
-  content((bx + 2.1, 2.45), text(size: 0.85em, weight: "bold", fill: text-color(cycle.blue))[
-    Anharmonicity
-  ])
+  content(
+    (bx + 2.1, 2.45),
+    text(size: 0.85em, weight: "bold", fill: text-color(cycle.blue), tr[Anharmonicity][
+      Epäharmonisuus
+    ]),
+  )
   content((bx + 2.1, 1.6), text(size: 0.85em, $omega_12 - omega_01 approx -E_C \/ hbar$))
 })

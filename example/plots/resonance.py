@@ -9,6 +9,7 @@ from pathlib import Path
 
 from matplotlib import font_manager
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 # Libertinus Math ships Regular only, so bold math just falls back to it; the warning is noise.
@@ -23,20 +24,25 @@ for pattern in ("*.otf", "*.ttf"):
 plt.style.use(root / "theme" / "cycler.mplstyle")
 
 f = np.linspace(0.8, 1.2, 1000)
-fig, ax = plt.subplots()
-for q in (10, 30, 100):
-    ax.plot(f, 1 / np.sqrt(1 + (2 * q * (f - 1)) ** 2), label=f"$Q = {q}$")
-ax.set_xlabel(r"Frequency $f / f_0$")
-ax.set_ylabel(r"$|S_{21}|$")
-ax.legend()
-fig.savefig(
-    Path(__file__).with_suffix(".svg"),
-    # Date stays out so an unchanged plot gives an unchanged file.
-    metadata={
-        "Date": None,
-        "Title": "Resonance curves",
-        "Description": "|S21| of a resonator for Q = 10, 30 and 100",
-        "Keywords": ["resonance", "quality factor", "S-parameters"],
-        "Rights": "MIT, typst-report-template",
-    },
-)
+# The showcase also builds in Finnish, which wants its own labels and decimal commas.
+for suffix, xlabel, comma in (("", "Frequency", False), ("-fi", "Taajuus", True)):
+    fig, ax = plt.subplots()
+    for q in (10, 30, 100):
+        ax.plot(f, 1 / np.sqrt(1 + (2 * q * (f - 1)) ** 2), label=f"$Q = {q}$")
+    ax.set_xlabel(rf"{xlabel} $f / f_0$")
+    ax.set_ylabel(r"$|S_{21}|$")
+    if comma:
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}".replace(".", ",")))
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
+    ax.legend()
+    fig.savefig(
+        Path(__file__).with_name(f"resonance{suffix}.svg"),
+        # Date stays out so an unchanged plot gives an unchanged file.
+        metadata={
+            "Date": None,
+            "Title": "Resonance curves",
+            "Description": "|S21| of a resonator for Q = 10, 30 and 100",
+            "Keywords": ["resonance", "quality factor", "S-parameters"],
+            "Rights": "MIT, typst-report-template",
+        },
+    )
