@@ -1,0 +1,106 @@
+project_name:
+  type: str
+  help: What is the name of your report project (kebab-case)?
+  placeholder: my-report
+  validator: |-
+    {% if not (project_name | regex_search('^[a-z][a-z0-9]*(-[a-z0-9]+)*$')) %}
+    Must be kebab-case: lowercase letters and digits, separated by hyphens
+    {% endif %}
+layout:
+  type: str
+  help: A homework sheet (running header only, unnumbered exercises) or a report (title block, numbered sections)?
+  choices:
+    Homework: homework
+    Report: report
+  default: report
+doc_title:
+  type: str
+  help: What is the document's title?
+  placeholder: My report
+doc_subtitle:
+  type: str
+  help: An optional one-line subtitle (leave blank for none)
+  default: ""
+author_name:
+  type: str
+  help: Who is the author?
+author_id:
+  type: str
+  help: An optional id shown in bold after your name, e.g. a student number (leave blank for none)
+  default: ""
+course:
+  type: str
+  help: Course or project name for the header (leave blank for none)
+  default: ""
+kind:
+  type: str
+  help: Document label for the header, e.g. "Homework 3" or "Lab report" (leave blank for none)
+  default: "{{ 'Homework 1' if layout == 'homework' else '' }}"
+keywords:
+  type: str
+  help: Optional comma-separated keywords for the PDF metadata
+  default: ""
+lang:
+  type: str
+  help: Document language (hyphenation, quotes and the few built-in labels)?
+  choices:
+    English: en
+    Finnish: fi
+  default: en
+font_style:
+  type: str
+  help: Serif (Libertinus Serif) or sans (Roboto) body text? Headings are Montserrat either way.
+  choices:
+    Serif: serif
+    Sans: sans
+  default: serif
+github_pages:
+  type: bool
+  help: Publish the compiled PDF to GitHub Pages on every push?
+  default: false
+pages_branch:
+  type: str
+  help: Which branch should deploy to GitHub Pages?
+  default: main
+  when: "{{ github_pages }}"
+# Copier configuration
+_min_copier_version: "9.1.0"
+_templates_suffix: .j2
+_answers_file: .copier-answers.yml
+# The demo report, this repo's own README/license/funding, the Universe package files and its
+# agent-skill submodule aren't copied.
+# Generated projects add the skills with `just agent-skills` instead.
+_exclude:
+  - "/copier.yml"
+  - "/.github/README.md"
+  - "/.github/FUNDING.yml"
+  - "/LICENSE"
+  - "/CONTRIBUTING.md"
+  - "/typst.toml"
+  - "/template"
+  - "/dev.just"
+  - "/.github/LICENSE-MIT-0"
+  - "/.github/workflows/package.yml"
+  - "/.github/workflows/showcase.yml"
+  - "/example"
+  - "/build"
+  - "/.agents"
+  - "/.claude"
+  - "/.gitmodules"
+  - "/.github/workflows/test_copier.yml"
+  - ".DS_Store"
+  - "~*"
+  - "*.py[co]"
+  - "__pycache__"
+  - ".git"
+  - ".jj"
+_message_after_copy: |
+  Report "{{ project_name }}" has been created!
+
+  Next steps:
+
+    cd "{{ _copier_conf.dst_path }}"
+    git init
+    just agent-skills        # optional: Typst skill for coding agents
+    just pre-commit-install
+    just build

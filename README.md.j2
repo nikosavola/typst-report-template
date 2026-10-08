@@ -1,0 +1,32 @@
+# {{ project_name }}
+
+{{ doc_title }}{% if doc_subtitle %}: {{ doc_subtitle }}{% endif %}
+
+A [Typst](https://typst.app) document using the `cycler-report` style from
+[typst-report-template](https://github.com/nikosavola/typst-report-template). Edit `main.typ`, and add references to
+`refs.bib` to cite them with `@key`; they're listed on the last page. `just build` writes the PDF to `build/`.
+
+## Development
+
+```sh
+just build        # compile main.typ to build/
+just watch        # recompile on save
+just preview      # render each page to build/preview-*.png
+just plots        # rerun plots/*.py matplotlib scripts (theme/cycler.mplstyle) with uv
+just check-pdf    # validate the PDF as PDF/A-2b with veraPDF (needs Docker)
+just pre-commit   # run all hooks
+just agent-skills # add the Typst skill for coding agents under .agents/skills
+```
+
+Requires [Typst](https://typst.app), [`just`](https://github.com/casey/just), and [`prek`](https://github.com/j178/prek)
+for the hooks. `just plots` also needs [`uv`](https://docs.astral.sh/uv/).
+
+## Updating the template
+
+This project was generated with [Copier](https://copier.readthedocs.io). To pull in later style and tooling fixes:
+
+```sh
+uvx copier update
+```
+
+Copier only replays upstream changes made since this project was generated, so your text is kept.

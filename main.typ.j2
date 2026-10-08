@@ -1,0 +1,80 @@
+{#- tojson writes \uXXXX escapes, which Typst strings don't understand. -#}
+{%- macro str(s) -%}"{{ s | replace("\\", "\\\\") | replace('"', '\\"') }}"{%- endmacro -%}
+{%- macro markup(s) -%}
+{%- for c in s -%}{% if c in "\\#*_`$@<>[]/~" %}\{% endif %}{{ c }}{%- endfor -%}
+{%- endmacro -%}
+{%- set kws = keywords.split(",") | map("trim") | select | list -%}
+#import "theme/cycler.typ": *
+
+#show: cycler-report.with(
+  title: [{{ markup(doc_title) }}],
+  subtitle: {% if doc_subtitle %}[{{ markup(doc_subtitle) }}]{% else %}none{% endif %},
+  author: {{ str(author_name) }},
+  author-id: {% if author_id %}[{{ markup(author_id) }}]{% else %}none{% endif %},
+  course: {% if course %}[{{ markup(course) }}]{% else %}none{% endif %},
+  kind: {% if kind %}[{{ markup(kind) }}]{% else %}none{% endif %},
+  keywords: ({% for k in kws %}{{ str(k) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if kws | length == 1 %},{% endif %}),
+  lang: "{{ lang }}",
+{%- if font_style == "sans" %}
+  font: "Roboto",
+  math-font: "Fira Math",
+{%- endif %}
+{%- if layout == "homework" %}
+  title-block: false,
+  numbering: none,
+{%- endif %}
+  bibliography: bibliography("refs.bib"),
+)
+{% if layout == "homework" %}
+= {{ "Tehtävä" if lang == "fi" else "Exercise" }} 1
+
+#lorem(60)
+
+$ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:gap>
+
+The gap in @eq:gap is typeset with Typst @typst.
+
+= {{ "Tehtävä" if lang == "fi" else "Exercise" }} 2
+
+#lorem(40)
+
+#figure(
+  table(
+    columns: 3,
+    table.header[$L$][$Delta$][Note],
+    [1], [0.42], [measured],
+    [2], [0.37], [fitted],
+  ),
+  caption: [Results.],
+) <tab:results>
+
+@tab:results lists the results. #todo[Check the units.]
+{%- else %}
+= Introduction
+
+#lorem(80)
+
+This report is typeset with Typst @typst. #todo[Write the introduction.]
+
+= Methods
+
+#lorem(50)
+
+$ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:gap>
+
+@eq:gap gives the gap as a function of length.
+
+= Results
+
+#figure(
+  table(
+    columns: 3,
+    table.header[$L$][$Delta$][Note],
+    [1], [0.42], [measured],
+    [2], [0.37], [fitted],
+  ),
+  caption: [Results.],
+) <tab:results>
+
+#callout(title: [Summary], icon: "i")[@tab:results lists the results.]
+{%- endif %}
