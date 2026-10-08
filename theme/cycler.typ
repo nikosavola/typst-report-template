@@ -116,10 +116,10 @@
 
 #let mermaid-profile = mermaid-profile-for(cycle.blue)
 
-/// A Mermaid diagram in the report's colors and sans font, with nodes in the section's color. `mermaid` code blocks render the same
+/// A Mermaid diagram in the report's colors and body font, with nodes in the section's color. `mermaid` code blocks render the same
 /// way, at full width; this one takes `width:` and the rest of merman's options.
 #let mermaid(source, ..args) = context {
-  set text(font: sans-font-state.get(), size: 0.9em)
+  set text(size: 0.9em)
   merman.mermaid(
     source,
     profile: mermaid-profile-for(section-color()),
@@ -337,14 +337,14 @@
     })
   }
 
-  // Figures: sans captions led by a bold label in the section's color. Table captions sit above the table.
+  // Figures: captions led by a bold label in the section's color. Table captions sit above the table.
   show figure.caption: it => {
     set text(size: 0.9em)
     set par(justify: false)
-    context sans(text(weight: "bold", fill: text-color(section-color()), {
+    context text(weight: "bold", fill: text-color(section-color()), {
       it.supplement
       if it.numbering != none { [ ] + it.counter.display(it.numbering) }
-    }))
+    })
     it.separator
     it.body
   }
@@ -361,7 +361,7 @@
     ),
     inset: (x: 0.6em, y: 0.45em),
   )
-  show table.cell.where(y: 0): set text(font: sans-font, weight: "medium", size: 0.9em)
+  show table.cell.where(y: 0): set text(weight: "semibold")
   show table: set par(justify: false)
 
   // Code: rules above and below with line numbers, like the minted setup it replaces.
