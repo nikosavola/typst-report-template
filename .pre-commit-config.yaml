@@ -32,6 +32,8 @@ repos:
       - id: codespell
         priority: 10
         exclude: ^fonts/.*\.(ttf|otf)$
+        # Dirac notation from physica
+        args: ["--ignore-words-list=ket,braket"]
   - repo: https://github.com/google/yamlfmt
     rev: v0.21.0
     hooks:
