@@ -165,7 +165,7 @@
 /// Switch to appendix numbering (A, A.1, ...) for the rest of the document: `#show: appendix`.
 /// Figures and equations follow as A.1, (A.1), ...
 #let appendix(body) = {
-  set heading(numbering: "A.1", supplement: [Appendix])
+  set heading(numbering: "A.1", supplement: context if text.lang == "fi" [Liite] else [Appendix])
   set figure(numbering: by-section("A.1"))
   set math.equation(numbering: by-section("(A.1)"))
   counter(heading).update(0)
