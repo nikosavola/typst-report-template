@@ -351,6 +351,8 @@
   set figure.caption(separator: [ ~ ])
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)
+  // Breakable, so long tables can span pages; sticky, so the caption still stays with its table.
+  show figure.caption.where(position: top): it => block(sticky: true, it)
   show figure: set block(spacing: 1.5em)
 
   // Booktabs-style rules, like the axes lines in the matplotlib style.
