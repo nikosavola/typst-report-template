@@ -4,6 +4,8 @@
 #import "../theme/cycler.typ": *
 // After the theme, so physica's dd, dv and vb take over from the theme's simpler ones.
 #import "@preview/physica:0.9.8": *
+#import "figures/bloch.typ": bloch
+#import "figures/transmon.typ": transmon
 
 #show: cycler-report.with(
   title: [cycler for reports],
@@ -159,6 +161,19 @@ at full width.
   caption: [How homework gets done.],
 ) <fig:flow>
 
+== Drawings
+
+#link("https://typst.app/universe/package/cetz")[CeTZ] draws schematics and sketches in Typst
+itself, so they share the document's fonts, colors and math, as in @fig:transmon. Each drawing
+lives in its own file under `example/figures/` and is imported like a function.
+
+#figure(
+  transmon,
+  caption: [A transmon: a Josephson junction $E_J$ shunted by a capacitance $C_Sigma$ (left) has
+    a cosine potential whose levels get closer together going up (right), unlike those of the
+    harmonic approximation (dashed). The lowest two levels form the qubit.],
+) <fig:transmon>
+
 = Tables <sec:tables>
 
 == Numbers and units
@@ -285,10 +300,22 @@ A state evolves under the Schrödinger equation,
 
 $ i hbar pdv(, t) ket(psi(t)) = hat(H) ket(psi(t)), $ <eq:schrodinger>
 
-and a qubit state is a superposition of the two basis states, normalised so that
-$braket(psi) = 1$:
+#grid(
+  columns: (1fr, auto),
+  column-gutter: 1.5em,
+  align: horizon,
+  [
+    #set par(first-line-indent: 0em)
+    and a qubit state is a superposition of the two basis states, normalised so that
+    $braket(psi) = 1$:
 
-$ ket(psi) = cos theta / 2 ket(0) + e^(i phi) sin theta / 2 ket(1). $ <eq:qubit>
+    $ ket(psi) = cos theta / 2 ket(0) + e^(i phi) sin theta / 2 ket(1). $ <eq:qubit>
+
+    The angles place the state on the Bloch sphere of @fig:bloch, with $ket(0)$ and $ket(1)$
+    at the poles.
+  ],
+  [#figure(bloch(), caption: [The Bloch sphere.]) <fig:bloch>],
+)
 
 A transmon coupled to a resonator mode $a$ is described by the Jaynes--Cummings Hamiltonian
 
