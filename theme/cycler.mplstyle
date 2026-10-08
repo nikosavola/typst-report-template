@@ -1,0 +1,59 @@
+# Matplotlib style matching the cycler report theme. Register the fonts in fonts/ first, then
+# plt.style.use() this file, as in
+# https://github.com/nikosavola/typst-report-template/blob/main/example/plots/resonance.py
+
+# Colors from matplotlib's fivethirtyeight style. Slots 3 and 4 (gold e5ae38, green 6d904f) are
+# swapped for a brighter green 68dc9b and yellow ffdf54:
+# https://matplotlib.org/stable/gallery/style_sheets/fivethirtyeight.html
+axes.prop_cycle: cycler('color', ['008fd5', 'fc4f30', '68dc9b', 'ffdf54', '8b8b8b', '810f7c'])
+
+# The report's body, code and math fonts, so figures read like the text around them.
+font.family: serif
+font.serif: Libertinus Serif, DejaVu Serif, serif
+font.sans-serif: Montserrat, Roboto, DejaVu Sans, sans-serif
+font.monospace: Roboto Mono, DejaVu Sans Mono, monospace
+font.size: 10
+
+# Libertinus Math has upright glyphs only, so italic and bold come from Libertinus Serif.
+mathtext.fontset: custom
+mathtext.rm: Libertinus Math
+mathtext.it: Libertinus Serif:italic
+mathtext.bf: Libertinus Serif:bold
+mathtext.sf: Montserrat
+mathtext.tt: Roboto Mono
+mathtext.cal: Libertinus Math
+mathtext.fallback: cm
+axes.formatter.use_mathtext: false  # plain serif ticks; mathtext ticks misalign as SVG text
+
+text.color: 1a1a1a
+axes.labelcolor: 1a1a1a
+xtick.color: 4d4d4d
+ytick.color: 4d4d4d
+axes.edgecolor: 1a1a1a
+axes.linewidth: 0.9
+axes.xmargin: 0
+axes.grid: true
+axes.spines.top: false
+axes.spines.right: false
+grid.alpha: 0.3
+grid.linestyle: --
+grid.linewidth: 0.6
+
+lines.linewidth: 1.6
+lines.markersize: 5
+lines.dashed_pattern: 3.7, 2.0
+lines.dash_capstyle: round
+lines.dash_joinstyle: round
+
+legend.frameon: false
+legend.fontsize: 9
+
+figure.figsize: 6.3, 3.2  # the A4 text width, so labels match the body text at width: 100%
+figure.autolayout: true
+
+# Transparent SVG, so the figure sits on any page or callout background
+savefig.format: svg
+savefig.transparent: true
+savefig.bbox: tight
+svg.fonttype: none  # keep text as <text>, so it stays selectable once Typst embeds the figure
+svg.hashsalt: cycler  # stable element ids, so an unchanged plot gives an unchanged file
