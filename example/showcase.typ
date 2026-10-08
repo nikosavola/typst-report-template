@@ -27,7 +27,7 @@
 = Text <sec:text>
 
 Body text is Libertinus Serif, justified with first-line indents, as in the LaTeX template this
-style grew out of. Headings, the header and captions are Montserrat. *Bold*, _italic_, `inline code`,
+style grew out of. Headings and the header are Montserrat; captions, tables and diagrams stay in the body font. *Bold*, _italic_, `inline code`,
 #link("https://typst.app")[links] and footnotes#footnote[Like this one.] all work as usual.
 #lorem(45)
 
