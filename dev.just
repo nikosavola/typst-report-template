@@ -4,7 +4,7 @@ readme-images: build
     #!/usr/bin/env sh
     set -eu
     # name:page in the showcase; update when pages move
-    for spec in title:1 figures:4 code:6; do
+    for spec in title:1 figures:5 physics:8; do
         out="example/images/${spec%%:*}.svg"
         pdftocairo -svg -f "${spec#*:}" -l "${spec#*:}" {{ BUILD_DIR }}/{{ DOC_NAME }}.pdf "$out"
         # Pages have no fill, which turns transparent and unreadable on GitHub's dark theme
