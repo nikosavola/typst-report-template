@@ -15,7 +15,7 @@ See the [showcase PDF](https://nikosavola.github.io/typst-report-template/), als
 push to main.
 
 ![Title page with abstract and outline](../example/images/title.svg)
-![Plots, subfigures and a pie chart, captioned in the section color](../example/images/figures.svg)
+![A Mermaid diagram and a CeTZ drawing, captioned in the section color](../example/images/figures.svg)
 
 ## Getting started
 
@@ -56,7 +56,7 @@ Copier asks for a layout (homework or report), title, author, course, language (
 = Exercise 1
 ```
 
-![A code listing, an algorithm and math](../example/images/code.svg)
+![Quantum mechanics with physica, a CeTZ Bloch sphere and a zero table](../example/images/physics.svg)
 
 ## Reference
 
