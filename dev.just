@@ -11,6 +11,12 @@ readme-images: build
         sed -i 's|</defs>|</defs><rect width="100%" height="100%" fill="#fff"/>|' "$out"
     done
 
+# Build the Finnish showcase to build/showcase-fi.pdf
+[group('build')]
+showcase-fi:
+    mkdir -p {{ BUILD_DIR }}
+    typst compile --root . --font-path fonts --pdf-standard {{ PDF_STANDARD }} --input lang=fi example/showcase.typ {{ BUILD_DIR }}/showcase-fi.pdf
+
 # Assemble the Typst Universe bundle in build/packages/ and check that it works (needs typst; uses fonts/ for the thumbnail)
 [group('package')]
 package:

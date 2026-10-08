@@ -9,7 +9,8 @@ three-part running header, and a six-color cycle that matches matplotlib figures
 [Copier](https://copier.readthedocs.io) template that wraps the style in a full project: a `justfile`, pre-commit hooks,
 CI, vendored fonts, and a Typst skill for coding agents.
 
-See the [showcase PDF](https://nikosavola.github.io/typst-report-template/) for everything it does, built from
+See the [showcase PDF](https://nikosavola.github.io/typst-report-template/), also
+[in Finnish](https://nikosavola.github.io/typst-report-template/showcase-fi.pdf), for everything it does, built from
 [`example/showcase.typ`](https://github.com/nikosavola/typst-report-template/blob/v0.1.0/example/showcase.typ) on every
 push to main.
 
