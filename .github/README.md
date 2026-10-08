@@ -84,8 +84,10 @@ section follow its color: caption labels, links, list markers, callouts and Merm
 
 Also styled: lists, tables with booktabs rules and captions on top, code blocks with line numbers, block quotes,
 footnotes and the outline. Mermaid is rendered by [`merman`](https://github.com/Latias94/merman) inside Typst, so there
-is no browser or Node.js dependency. [subpar](https://typst.app/universe/package/subpar) for subfigures and
-[zero](https://typst.app/universe/package/zero) for numbers and units pair well with it.
+is no browser or Node.js dependency. [subpar](https://typst.app/universe/package/subpar) for subfigures,
+[zero](https://typst.app/universe/package/zero) for numbers, units and aligned table columns, and
+[physica](https://typst.app/universe/package/physica) for derivatives and Dirac notation pair well with it; import
+physica after the style so its `dv`, `dd` and `vb` replace the style's simpler ones.
 
 ## Fonts
 

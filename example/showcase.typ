@@ -1,7 +1,9 @@
 // A tour of everything the cycler report style does. `just build` in this repo compiles it.
 #import "@preview/subpar:0.2.2"
-#import "@preview/zero:0.7.1": num, zi
+#import "@preview/zero:0.7.1": num, quan, set-num, zi, ztable
 #import "../theme/cycler.typ": *
+// After the theme, so physica's dd, dv and vb take over from the theme's simpler ones.
+#import "@preview/physica:0.9.8": *
 
 #show: cycler-report.with(
   title: [cycler for reports],
@@ -251,16 +253,18 @@ math font is Libertinus Math, matching the body.
 
 $ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:gap>
 
-A few helpers from the LaTeX preamble survive: $pd(f, x)$, $pd(f, x, n: 2)$, $dv(y, t)$ and a
-bold vector $vb(F) = m vb(a)$, so that
+#link("https://typst.app/universe/package/physica")[physica] adds the notation physics needs:
+derivatives like $dv(y, t)$ and $pdv(f, x, 2)$, bold vectors $vb(F) = m vb(a)$, $grad$, $curl$
+and Dirac notation, so that
 
-$ dv(vb(p), t) = vb(F), quad pd(u, t) = c^2 pd(u, x, n: 2). $ <eq:wave>
+$ dv(vb(p), t) = vb(F), quad pdv(u, t) = c^2 pdv(u, x, 2). $ <eq:wave>
 
-Multi-line equations align at `&`, and get one number for the block:
+The theme's own `pd`, `dv`, `dd` and `vb` cover the basics without it; importing physica after the
+theme replaces them. Multi-line equations align at `&`, and get one number for the block:
 
 $
-  nabla dot vb(E) & = rho / epsilon_0, & quad nabla dot vb(B) & = 0, \
-  nabla times vb(E) & = -pd(vb(B), t), & quad nabla times vb(B) & = mu_0 vb(J) + mu_0 epsilon_0 pd(vb(E), t).
+   div vb(E) & = rho / epsilon_0, &  quad div vb(B) & = 0, \
+  curl vb(E) & = -pdv(vb(B), t),  & quad curl vb(B) & = mu_0 vb(J) + mu_0 epsilon_0 pdv(vb(E), t).
 $ <eq:maxwell>
 
 Matrices and cases need no extra packages, and an equation can opt out of numbering:
@@ -275,6 +279,73 @@ Matrices and cases need no extra packages, and an equation can opt out of number
 @eq:gap, @eq:wave and @eq:maxwell are referenced like any figure, and citations use the IEEE
 style @pozar2011 @typst.
 
+== Quantum mechanics
+
+A state evolves under the Schrödinger equation,
+
+$ i hbar pdv(, t) ket(psi(t)) = hat(H) ket(psi(t)), $ <eq:schrodinger>
+
+and a qubit state is a superposition of the two basis states, normalised so that
+$braket(psi) = 1$:
+
+$ ket(psi) = cos theta / 2 ket(0) + e^(i phi) sin theta / 2 ket(1). $ <eq:qubit>
+
+A transmon coupled to a resonator mode $a$ is described by the Jaynes--Cummings Hamiltonian
+
+$
+  hat(H)_"JC" = hbar omega_r a^dagger a + (hbar omega_q) / 2 sigma_z
+  + hbar g (a^dagger sigma_- + a sigma_+),
+$ <eq:jc>
+
+where $sigma_plus.minus$ raise and lower the qubit and $[a, a^dagger] = 1$. Far from resonance,
+with detuning $Delta = omega_q - omega_r >> g$, the resonator frequency shifts by
+$plus.minus chi = plus.minus g^2 \/ Delta$ depending on the qubit state, which is how the qubit is
+read out. Expectation values and matrix elements come straight from the notation:
+
+$
+  expval(sigma_z) = abs(braket(0, psi))^2 - abs(braket(1, psi))^2 = cos theta, quad
+  mel(1, sigma_x, 0) = 1, quad
+  ketbra(psi) = 1 / 2 (bb(1) + vb(r) dot vb(sigma)).
+$
+
+#link("https://typst.app/universe/package/zero")[zero] sets the measured values, as in
+@tab:transmon: `ztable` aligns each column at the decimal point and the $plus.minus$, and quantities
+like #quan[5.212 GHz] or #zi.us(48.2) keep a thin space before the unit.
+
+#figure(
+  ztable(
+    columns: 4,
+    align: (left, left, center, left),
+    format: (none, none, auto, none),
+    table.header[Parameter][Symbol][Value][Unit],
+    [Qubit frequency],
+    $omega_q \/ 2 pi$,
+    [5.2124+-0.0003],
+    [GHz],
+    [Resonator frequency],
+    $omega_r \/ 2 pi$,
+    [7.0436+-0.0001],
+    [GHz],
+    [Coupling],
+    $g \/ 2 pi$,
+    [84.1+-0.9],
+    [MHz],
+    [Dispersive shift],
+    $chi \/ 2 pi$,
+    [-4.10+-0.05],
+    [MHz],
+    [Relaxation time],
+    $T_1$,
+    [48.2+-1.6],
+    [µs],
+    [Coherence time],
+    $T_2^*$,
+    [31+-4],
+    [µs],
+  ),
+  caption: [Fitted parameters of a transmon read out through a resonator.],
+) <tab:transmon>
+
 = Exercises
 
 The homework layout (`title-block: false, numbering: none`) moves everything into the running
@@ -282,13 +353,13 @@ header and makes each exercise a level 1 heading. Here they are level 2, under a
 
 == Exercise 1
 
-_A resonator has $f_0 = 5 "GHz"$ and $Q = 100$. What is its bandwidth?_
+_A resonator has $f_0 = #quan[5 GHz]$ and $Q = 100$. What is its bandwidth?_
 
 The bandwidth is the resonance frequency over the quality factor,
 
-$ Delta f = f_0 / Q = (5 "GHz") / 100. $
+$ Delta f = f_0 / Q = #quan[5 GHz] / 100. $
 
-#callout(title: [Answer])[$Delta f = 50 "MHz"$.]
+#callout(title: [Answer])[$Delta f = #quan[50 MHz]$.]
 
 == Exercise 2
 
