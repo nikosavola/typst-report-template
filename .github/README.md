@@ -61,7 +61,7 @@ Copier asks for a layout (homework or report), title, author, course, language (
 ## Reference
 
 - `cycler-report(..)`: the style. Front matter is `title`, `subtitle`, `author`, `author-id`, `course`, `kind`, `date`,
-  `abstract` and `keywords`, which also go into the PDF metadata.
+  `abstract` and `keywords`, which also go into the PDF metadata. `date` can also be content, such as a build stamp.
 - Layout options: `title-block`, `outline: true` for a table of contents, `numbering` (`"1.1"` or `none`),
   `number-by-section: true` for figures and equations as 2.1 and (2.1), `chapter-pagebreak`, `lang` (`"en"` or `"fi"`),
   `paper`, `font-size`, `heading-color`, and `header-left`, `header-center`, `header-right` to replace parts of the

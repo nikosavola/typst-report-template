@@ -179,7 +179,8 @@
 /// - author (str, none), author-id (content, none): the id, e.g. a student number, goes in bold
 ///   after the name in the header.
 /// - course (content, none), kind (content, none): e.g. `[Physics I]` and `[Homework 3]`.
-/// - date (datetime, none): shown in the title block.
+/// - date (datetime, content, none): shown in the title block; content is shown as it is, e.g. a
+///   build stamp.
 /// - abstract (content, none), keywords (array): abstract under the title, keywords in metadata too.
 /// - title-block (bool): a title, stripe and byline on the first page. Without it, the running
 ///   header carries all the information, like a homework sheet.
@@ -233,12 +234,12 @@
     author: if author == none { () } else { plain(author) },
     description: plain(if subtitle != none { subtitle } else { abstract }),
     keywords: keywords,
-    date: if date == none { auto } else { date },
+    date: if type(date) == datetime { date } else { auto },
   )
 
   let sans = text.with(font: sans-font)
   sans-font-state.update(sans-font)
-  let date-text = if date == none { none } else if lang == "fi" {
+  let date-text = if type(date) != datetime { date } else if lang == "fi" {
     date.display("[day padding:none].[month padding:none].[year]")
   } else { date.display("[day padding:none] [month repr:long] [year]") }
 
