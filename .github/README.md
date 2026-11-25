@@ -62,19 +62,40 @@ Copier asks for a layout (homework or report), title, author, course, language (
 
 - `cycler-report(..)`: the style. Front matter is `title`, `subtitle`, `author`, `author-id`, `course`, `kind`, `date`,
   `abstract` and `keywords`, which also go into the PDF metadata. `date` can also be content, such as a build stamp.
+
+- Article-style authors: `authors` takes dictionaries with `name`, an `affiliation` index or array of indices into
+  `affiliations` (from 1), and an optional `email` for the contact author. Names get superscript numbers and the
+  affiliations are listed under the byline:
+
+  ```typst
+  authors: (
+    (name: "Ada Lovelace", affiliation: (1, 2), email: "ada@example.org"),
+    (name: "Charles Babbage", affiliation: 2),
+  ),
+  affiliations: ([Department of Physics, Example University], [Analytical Engines Ltd]),
+  ```
+
 - Layout options: `title-block`, `outline: true` for a table of contents, `numbering` (`"1.1"` or `none`),
   `number-by-section: true` for figures and equations as 2.1 and (2.1), `chapter-pagebreak`, `lang` (`"en"` or `"fi"`),
   `paper`, `font-size`, `heading-color`, and `header-left`, `header-center`, `header-right` to replace parts of the
   header.
+
 - Fonts: `font`, `sans-font`, `mono-font`, `math-font`.
+
 - `#show: appendix`: A, A.1 numbering from there on, with figures and equations numbered per appendix.
+
 - `callout(color:, title:, icon:)[..]`: a tinted box with a colored rule, in the section color by default. `icon: "!"`
   draws a round badge, no icon font needed.
+
 - `todo[..]`: a yellow marker for unfinished bits.
+
 - `mermaid("..")` and `mermaid-profile`: a [Mermaid](https://mermaid.js.org) diagram in the cycle colors, also from a
   `mermaid` code block.
+
 - `pd(f, x, n: 2)`, `dv(f, x)`, `dd` and `vb(F)`: math helpers from the LaTeX preamble this style grew out of.
+
 - `cycle`, `cycle-color(n)`, `stripe()`: the six colors by name, color `n` with wrap-around, and a stripe of all six.
+
 - `section-color()` and `text-color(c)`: the current section's color, and a cycle color darkened to read as text.
 
 The colors come from matplotlib's

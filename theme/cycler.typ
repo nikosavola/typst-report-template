@@ -178,6 +178,10 @@
 /// - title, subtitle (content, none): shown in the title block and the PDF metadata.
 /// - author (str, none), author-id (content, none): the id, e.g. a student number, goes in bold
 ///   after the name in the header.
+/// - authors (array), affiliations (array): article-style front matter, used instead of `author`.
+///   Each author is a dictionary with a `name`, optional `affiliation` (an index into
+///   `affiliations`, counting from 1, or an array of them) and optional `email`, which marks the
+///   contact author. Names get superscript affiliation numbers and affiliations are listed below.
 /// - course (content, none), kind (content, none): e.g. `[Physics I]` and `[Homework 3]`.
 /// - date (datetime, content, none): shown in the title block; content is shown as it is, e.g. a
 ///   build stamp.
@@ -195,6 +199,8 @@
   subtitle: none,
   author: none,
   author-id: none,
+  authors: (),
+  affiliations: (),
   course: none,
   kind: none,
   date: datetime.today(),
@@ -220,6 +226,10 @@
   bibliography: none,
   body,
 ) = {
+  // `authors` wins over `author`; both end up as one list of names.
+  let names = if authors.len() > 0 { authors.map(a => a.name) } else if author != none {
+    (author,)
+  } else { () }
   let plain(it) = if it == none { none } else if type(it) == str { it } else {
     // PDF metadata wants a string; content like [Homework *3*] still has its text.
     let t(c) = if type(c) == str { c } else if c.has("text") { c.text } else if c.has("children") {
@@ -231,7 +241,7 @@
   }
   set document(
     title: plain(title),
-    author: if author == none { () } else { plain(author) },
+    author: names.map(plain),
     description: plain(if subtitle != none { subtitle } else { abstract }),
     keywords: keywords,
     date: if type(date) == datetime { date } else { auto },
@@ -246,7 +256,9 @@
   let header-left = if header-left == auto { kind } else { header-left }
   let header-center = if header-center == auto { course } else { header-center }
   let header-right = if header-right == auto {
-    if author != none { author }
+    if authors.len() > 2 { [#names.first() et al.] } else if authors.len() > 0 {
+      names.join(", ")
+    } else if author != none { author }
     if author-id != none { [ *#author-id*] }
   } else { header-right }
 
@@ -443,9 +455,20 @@
       stripe()
       v(0.3em)
       set text(size: 0.95em, fill: ink-light)
+      // Superscript affiliation numbers, and a star for the contact author.
+      let byline-name(a) = {
+        let affs = a.at("affiliation", default: ())
+        let marks = (if type(affs) == int { (affs,) } else { affs }).map(str)
+        if a.at("email", default: none) != none { marks.push("*") }
+        text(weight: "medium", fill: ink, a.name)
+        if marks.len() > 0 { super(marks.join(",")) }
+      }
+      let byline-author = if authors.len() > 0 {
+        authors.map(byline-name).join(", ")
+      } else if author != none { text(weight: "medium", fill: ink, author) }
       sans(
         (
-          if author != none { text(weight: "medium", fill: ink, author) },
+          byline-author,
           author-id,
           course,
           date-text,
@@ -453,6 +476,15 @@
           .filter(x => x != none)
           .join(h(0.6em) + text(fill: cycle.grey, sym.bar.v) + h(0.6em)),
       )
+      let contacts = authors.filter(a => a.at("email", default: none) != none)
+      if affiliations.len() > 0 or contacts.len() > 0 {
+        block(above: 1em, {
+          set text(size: 0.85em, font: sans-font, fill: ink-light)
+          set par(first-line-indent: 0em, justify: false, spacing: 0.5em)
+          for (i, aff) in affiliations.enumerate() { par[#super(str(i + 1))#aff] }
+          for a in contacts { par[#super[\*]Contact: #link("mailto:" + a.email, a.email)] }
+        })
+      }
     })
     if abstract != none {
       pad(x: 1.5em, bottom: 1.5em, {
