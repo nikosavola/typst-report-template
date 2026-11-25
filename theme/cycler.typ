@@ -270,11 +270,21 @@
     header-ascent: 35%,
     header: {
       set text(size: 0.9em)
-      sans(grid(
-        columns: (1fr, auto, 1fr),
-        align: (left + bottom, center + bottom, right + bottom),
-        header-left, header-center, header-right,
-      ))
+      // Without a centre part, a long title on the left can use the whole width.
+      sans(if header-center == none {
+        grid(
+          columns: (1fr, auto),
+          column-gutter: 1em,
+          align: (left + bottom, right + bottom),
+          header-left, header-right,
+        )
+      } else {
+        grid(
+          columns: (1fr, auto, 1fr),
+          align: (left + bottom, center + bottom, right + bottom),
+          header-left, header-center, header-right,
+        )
+      })
       v(-0.15em)
       line(length: 100%, stroke: 0.5pt + heading-color)
     },
