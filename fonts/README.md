@@ -8,10 +8,13 @@ Libertinus Math from [libertinus](https://github.com/alerque/libertinus) v7.051,
 like Mermaid diagrams, with a variable font's thinnest weight. All are licensed under the SIL Open Font License 1.1,
 which allows bundling and redistribution. The license text for each is included here.
 
-| Family | File | Used for | | ---------------- | ------------------------------------------------------- |
------------------------- | | Libertinus Serif | `LibertinusSerif-*.otf` | Body text (serif) | | Libertinus Math |
-`LibertinusMath-Regular.otf` | Math with the serif body | | Montserrat | `Montserrat-*.ttf` | Headings, header, labels |
-| Roboto | `Roboto[wdth,wght].ttf`, `Roboto-Italic[wdth,wght].ttf` | Body text (sans) | | Roboto Mono |
-`RobotoMono[wght].ttf` | Code | | Fira Math | `FiraMath-Regular.otf` | Math with the sans body |
+| Family           | File                                                    | Used for                 |
+| ---------------- | ------------------------------------------------------- | ------------------------ |
+| Libertinus Serif | `LibertinusSerif-*.otf`                                 | Body text (serif)        |
+| Libertinus Math  | `LibertinusMath-Regular.otf`                            | Math with the serif body |
+| Montserrat       | `Montserrat-*.ttf`                                      | Headings, header, labels |
+| Roboto           | `Roboto[wdth,wght].ttf`, `Roboto-Italic[wdth,wght].ttf` | Body text (sans)         |
+| Roboto Mono      | `RobotoMono[wght].ttf`                                  | Code                     |
+| Fira Math        | `FiraMath-Regular.otf`                                  | Math with the sans body  |
 
 Pass `--font-path fonts` when compiling; `just build` does this for you.
