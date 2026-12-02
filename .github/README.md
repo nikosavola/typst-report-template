@@ -1,7 +1,6 @@
 # typst-report-template
 
 [![CI workflow status](https://github.com/nikosavola/typst-report-template/actions/workflows/ci.yml/badge.svg)](https://github.com/nikosavola/typst-report-template/actions/workflows/ci.yml)
-[![Package workflow status](https://github.com/nikosavola/typst-report-template/actions/workflows/package.yml/badge.svg)](https://github.com/nikosavola/typst-report-template/actions/workflows/package.yml)
 
 `cycler-report` is a [Typst](https://typst.app) style for reports and homework: a serif body, light sans headings, a
 three-part running header, and a six-color cycle that matches matplotlib figures and the
@@ -11,7 +10,7 @@ CI, vendored fonts, and a Typst skill for coding agents.
 
 See the [showcase PDF](https://nikosavola.github.io/typst-report-template/), also
 [in Finnish](https://nikosavola.github.io/typst-report-template/showcase-fi.pdf), for everything it does, built from
-[`example/showcase.typ`](https://github.com/nikosavola/typst-report-template/blob/v0.1.0/example/showcase.typ) on every
+[`example/showcase.typ`](https://github.com/nikosavola/typst-report-template/blob/main/example/showcase.typ) on every
 push to main.
 
 ![Title page with abstract and outline](../example/images/title.svg)
@@ -19,13 +18,7 @@ push to main.
 
 ## Getting started
 
-The style and a starter report, from Typst Universe:
-
-```sh
-typst init @preview/cycler-report:0.1.0
-```
-
-Or a full project with Copier:
+Create a project with Copier:
 
 ```sh
 uvx copier copy gh:nikosavola/typst-report-template my-report
@@ -38,10 +31,12 @@ Copier asks for a layout (homework or report), title, author, course, language (
 `uvx copier update` later pulls in template fixes without touching your text. `just --list` shows the recipes: `build`,
 `watch`, `preview`, `site` for GitHub Pages, `plots`, `check-pdf` for PDF/A, and more.
 
+To use only the style, copy [`theme/cycler.typ`](../theme/cycler.typ) next to your document and import it from there.
+
 ## Usage
 
 ```typst
-#import "@preview/cycler-report:0.1.0": *
+#import "theme/cycler.typ": *
 
 #show: cycler-report.with(
   title: [Title],
@@ -92,26 +87,25 @@ physica after the style so its `dv`, `dd` and `vb` replace the style's simpler o
 
 ## Fonts
 
-Typst bundles Libertinus Serif, the body font, but packages can't ship fonts, so install Montserrat, Roboto Mono and
-Libertinus Math yourself, or pass the folder with `--font-path`. In the web app, upload them to your project. Without
-them Typst warns and falls back to its own fonts, and the document still builds. For a document that needs no extra
-fonts, pass `sans-font: "Libertinus Serif"`, `mono-font: "DejaVu Sans Mono"` and
-`math-font: "New Computer Modern Math"`. The Copier template vendors all of them (OFL) in
-[`fonts/`](https://github.com/nikosavola/typst-report-template/tree/v0.1.0/fonts).
+Typst bundles Libertinus Serif, the body font. A Copier project vendors the rest, all under the OFL, in
+[`fonts/`](https://github.com/nikosavola/typst-report-template/tree/main/fonts), and `just build` passes them with
+`--font-path`. Elsewhere, install Montserrat, Roboto Mono and Libertinus Math yourself, or pass a folder with
+`--font-path`. In the web app, upload them to your project. Without them Typst warns and falls back to its own fonts,
+and the document still builds. For a document that needs no extra fonts, pass `sans-font: "Libertinus Serif"`,
+`mono-font: "DejaVu Sans Mono"` and `math-font: "New Computer Modern Math"`.
 
 ## More in the repo
 
-- [`example/showcase.typ`](https://github.com/nikosavola/typst-report-template/blob/v0.1.0/example/showcase.typ) walks
+- [`example/showcase.typ`](https://github.com/nikosavola/typst-report-template/blob/main/example/showcase.typ) walks
   through everything the style does. In the repo, `just build` builds it, and CI publishes it to
   [GitHub Pages](https://nikosavola.github.io/typst-report-template/).
-- [`theme/cycler.mplstyle`](https://github.com/nikosavola/typst-report-template/blob/v0.1.0/theme/cycler.mplstyle) is a
+- [`theme/cycler.mplstyle`](https://github.com/nikosavola/typst-report-template/blob/main/theme/cycler.mplstyle) is a
   matplotlib style with the same colors and fonts, sized to the text width.
-- A Typst skill for coding agents comes as a git submodule under `.agents/`, which `just agent-skills` sets up. It is
-  not part of the Universe package.
+- A Typst skill for coding agents comes as a git submodule under `.agents/`, which `just agent-skills` sets up.
 
-See [CONTRIBUTING.md](https://github.com/nikosavola/typst-report-template/blob/v0.1.0/CONTRIBUTING.md) to help out.
+See [CONTRIBUTING.md](https://github.com/nikosavola/typst-report-template/blob/main/CONTRIBUTING.md) to help out.
 
 ## License
 
 MIT, except the starter report in `template/`, which is MIT-0 so you can use it without attribution. Fonts are under the
-SIL Open Font License 1.1; see [`fonts/`](https://github.com/nikosavola/typst-report-template/tree/v0.1.0/fonts).
+SIL Open Font License 1.1; see [`fonts/`](https://github.com/nikosavola/typst-report-template/tree/main/fonts).

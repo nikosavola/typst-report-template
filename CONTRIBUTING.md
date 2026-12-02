@@ -35,11 +35,9 @@ To try the Copier template, run `uvx copier copy . ../my-report` and then `just 
 
 ## Releasing
 
-1. Bump `version` in `typst.toml`, the `@preview/cycler-report:x.y.z` imports in `.github/README.md` and
-   `template/main.typ`, and the `blob/vX.Y.Z` links in the README. `just package` checks that they match.
-1. Run `just package-check`. If [`typst-package-check`](https://github.com/typst/package-check) is installed, it lints
-   the bundle too.
+1. Bump `version` in `typst.toml` and the `@preview/cycler-report:x.y.z` import in `template/main.typ`. `just package`
+   checks that they match.
 1. Tag the commit `vX.Y.Z`. Copier uses the tags to find template versions.
-1. Copy `build/packages/preview/cycler-report/X.Y.Z` to `packages/preview/cycler-report/X.Y.Z` in a fork of
-   [typst/packages](https://github.com/typst/packages) and open a PR, following its
-   [submission guidelines](https://github.com/typst/packages/blob/main/docs/README.md).
+
+The style isn't on Typst Universe yet. `just package-check` still builds and tests the bundle, so it's ready if we
+submit it later.

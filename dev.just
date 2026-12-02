@@ -26,10 +26,7 @@ package:
     version=$(sed -n 's/^version = "\(.*\)"/\1/p' typst.toml)
     root="{{ BUILD_DIR }}/packages"
     out="$root/preview/$name/$version"
-    for f in .github/README.md template/main.typ; do
-        grep -q "@preview/$name:$version" "$f" || { echo "$f: no @preview/$name:$version import" >&2; exit 1; }
-    done
-    grep -q "/blob/v$version/" .github/README.md || { echo ".github/README.md: links are not pinned to v$version" >&2; exit 1; }
+    grep -q "@preview/$name:$version" template/main.typ || { echo "template/main.typ: no @preview/$name:$version import" >&2; exit 1; }
     cmp refs.bib template/refs.bib
     rm -rf "$root"
     mkdir -p "$out/theme" "$out/example/images"
