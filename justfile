@@ -125,3 +125,8 @@ agent-skills:
     mkdir -p .agents/skills .claude
     ln -sfn ../vendor/typst-skills/typst-author .agents/skills/typst-author
     ln -sfn ../.agents/skills .claude/skills
+    # Dependabot's gitsubmodule job fails in a repo without submodules, so it's only added here.
+    if [ -f .github/dependabot.yml ] && ! grep -q gitsubmodule .github/dependabot.yml; then
+        printf '%s\n' '  - package-ecosystem: gitsubmodule' '    directory: /' '    schedule:' \
+            '      interval: weekly' '    cooldown:' '      default-days: 7' >> .github/dependabot.yml
+    fi
