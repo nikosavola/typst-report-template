@@ -23,7 +23,7 @@
   title-block: false,
   numbering: none,
 {%- endif %}
-  bibliography: bibliography("refs.bib"),
+  bibliography: urn-bibliography(read("refs.bib")),
 )
 {% if layout == "homework" %}
 = {{ "Tehtävä" if lang == "fi" else "Exercise" }} 1

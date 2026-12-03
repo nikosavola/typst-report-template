@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Niko Savola, https://github.com/nikosavola/typst-report-template
 // cycler-report: a report and homework style sharing its colors with the cycler Touying theme.
 #import "@preview/merman:0.3.0"
+#import "@preview/urnest:0.1.2": urn-bibliography, urn-links
 
 // Based on matplotlib's fivethirtyeight style:
 // https://matplotlib.org/stable/gallery/style_sheets/fivethirtyeight.html
@@ -188,7 +189,7 @@
 /// - number-by-section (bool): number figures and equations per section, as 2.1 and (2.1).
 /// - chapter-pagebreak (bool): start every level 1 heading on a new page.
 /// - font, sans-font, mono-font, math-font (str, array): body, heading/header, code and math fonts.
-/// - bibliography (bibliography, none): e.g. `bibliography("refs.bib")`, printed on a new page.
+/// - bibliography (bibliography, none): e.g. `urn-bibliography(read("refs.bib"))`, printed on a new page.
 #let cycler-report(
   title: none,
   subtitle: none,
@@ -488,6 +489,7 @@
       style: "ieee-ranges.csl",
     )
     set heading(numbering: none)
+    show: urn-links
     bibliography
   }
 }
