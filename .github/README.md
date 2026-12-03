@@ -32,7 +32,8 @@ Copier asks for a layout (homework or report), title, author, course, language (
 `watch`, `preview`, `site` for GitHub Pages, `plots`, `check-pdf` for PDF/A, and more.
 
 To use only the style, copy [`theme/cycler.typ`](../theme/cycler.typ) and
-[`theme/ieee-ranges.csl`](../theme/ieee-ranges.csl) next to your document and import it from there.
+[`theme/ieee-ranges.csl`](../theme/ieee-ranges.csl) next to your document and import it from there. It imports
+[urnest](https://github.com/nikosavola/urnest) from Typst Universe for the `urn` field.
 
 ## Usage
 
@@ -46,7 +47,7 @@ To use only the style, copy [`theme/cycler.typ`](../theme/cycler.typ) and
   course: [Physics I],
   kind: [Homework *3*],
   // title-block: false, numbering: none,  // the homework layout
-  bibliography: bibliography("refs.bib"),
+  bibliography: urn-bibliography(read("refs.bib")),
 )
 
 = Exercise 1
@@ -73,6 +74,13 @@ To use only the style, copy [`theme/cycler.typ`](../theme/cycler.typ) and
   inside such a run of three or more: it can vanish or end up on the wrong number, as in `[1–4, p. 3]` for
   `@a @b @c @d[p.~3]`. Separate those with a comma or some text. Pass `style:` to your own `bibliography(..)` to use
   another style.
+- `urn-bibliography(read("refs.bib"))`: a `bibliography` that understands a `urn` field, as in
+  `urn = {URN:NBN:fi:aalto-202305213270}`, like
+  [sphinxcontrib-bibtex-urn](https://github.com/nikosavola/sphinxcontrib-bibtex-urn) does for Sphinx. The entry gets a
+  link to the national resolver (AT, CZ, FI, HR, HU, IT, NL, NO, SE, SI) or to nbn-resolving.org, and links to a
+  resolver are shown as the URN. The URN replaces the entry's `url`. IEEE prints a `doi` instead of a link, so an entry
+  with both shows only the DOI. Only `URN:NBN` identifiers are supported. Hayagriva ignores the `urn` field, so a plain
+  `bibliography(..)` can't show it. Pass an array of texts to merge several files.
 - `mermaid("..")` and `mermaid-profile`: a [Mermaid](https://mermaid.js.org) diagram in the cycle colors, also from a
   `mermaid` code block.
 - `pd(f, x, n: 2)`, `dv(f, x)`, `dd` and `vb(F)`: math helpers from the LaTeX preamble this style grew out of.
