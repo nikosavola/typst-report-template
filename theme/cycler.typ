@@ -483,7 +483,10 @@
 
   if bibliography != none {
     pagebreak(weak: true)
-    set std.bibliography(title: if lang == "fi" [Lähteet] else [References])
+    set std.bibliography(
+      title: if lang == "fi" [Lähteet] else [References],
+      style: "ieee-ranges.csl",
+    )
     set heading(numbering: none)
     bibliography
   }

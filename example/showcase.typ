@@ -124,7 +124,8 @@
   even when cited from here.
 
   Citations use the IEEE style. They can carry a page @lovelace1843[p.~691] or come in groups
-  @pozar2011 @knuth1997, and the bibliography at the end lists only what is cited.
+  @pozar2011 @knuth1997 @hunter2007, which collapse into a range, and the bibliography at the end
+  lists only what is cited.
 ][
   Kaikkeen numeroituun voi viitata nimiön avulla: @sec:figures[osiossa] käsitellään kuvia,
   @tab:engines[taulukossa] koneita ja @eq:gap[yhtälössä] aukkoa. Viittauksen sijamuodon saa oikein antamalla sanan
@@ -133,7 +134,8 @@
   Viittaus taas saa kohteensa osion värin, joten @fig:resonance on punainen täältäkin viitattuna.
 
   Lähdeviitteet ovat IEEE-tyylisiä. Niissä voi olla sivunumero @lovelace1843[s.~691] tai useampi
-  lähde kerralla @pozar2011 @knuth1997, ja lähdeluettelo listaa vain viitatut.
+  lähde kerralla @pozar2011 @knuth1997 @hunter2007, jolloin ne yhdistyvät lukuväliksi, ja
+  lähdeluettelo listaa vain viitatut.
 ]
 
 = #tr[Figures][Kuvat] <sec:figures>
