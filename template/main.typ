@@ -11,7 +11,7 @@
   // For a homework sheet: running header only, unnumbered exercises.
   // title-block: false,
   // numbering: none,
-  bibliography: bibliography("refs.bib"),
+  bibliography: urn-bibliography(read("refs.bib")),
 )
 
 = Introduction
