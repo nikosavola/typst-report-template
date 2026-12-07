@@ -63,6 +63,8 @@ To use only the style, copy [`theme/cycler.typ`](../theme/cycler.typ) next to yo
   header.
 - Fonts: `font`, `sans-font`, `mono-font`, `math-font`.
 - `#show: appendix`: A, A.1 numbering from there on, with figures and equations numbered per appendix.
+- `appendices: include "appendix.typ"` in `cycler-report(..)`: the same numbering, but printed after the references, on
+  a new page. Set and show rules from the body do not reach them, so repeat any the appendices need.
 - `callout(color:, title:, icon:)[..]`: a tinted box with a colored rule, in the section color by default. `icon: "!"`
   draws a round badge, no icon font needed.
 - `todo[..]`: a yellow marker for unfinished bits.
