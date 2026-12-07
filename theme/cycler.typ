@@ -189,6 +189,8 @@
 /// - chapter-pagebreak (bool): start every level 1 heading on a new page.
 /// - font, sans-font, mono-font, math-font (str, array): body, heading/header, code and math fonts.
 /// - bibliography (bibliography, none): e.g. `bibliography("refs.bib")`, printed on a new page.
+/// - appendices (content, none): printed after the bibliography on a new page, numbered as with
+///   `#show: appendix`. Use it when the appendices should come after the references.
 #let cycler-report(
   title: none,
   subtitle: none,
@@ -217,6 +219,7 @@
   header-center: auto,
   header-right: auto,
   bibliography: none,
+  appendices: none,
   body,
 ) = {
   let plain(it) = if it == none { none } else if type(it) == str { it } else {
@@ -486,5 +489,11 @@
     set std.bibliography(title: if lang == "fi" [Lähteet] else [References])
     set heading(numbering: none)
     bibliography
+  }
+
+  if appendices != none {
+    pagebreak(weak: true)
+    show: appendix
+    appendices
   }
 }
