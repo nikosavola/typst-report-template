@@ -31,7 +31,7 @@ package:
     rm -rf "$root"
     mkdir -p "$out/theme" "$out/example/images"
     cp typst.toml "$out/"
-    cp theme/cycler.typ "$out/theme/"
+    cp theme/cycler.typ theme/ieee-ranges.csl "$out/theme/"
     cp -r template "$out/template"
     # The README sits in .github/ here but at the package root there.
     sed 's|\.\./example/|example/|g' .github/README.md > "$out/README.md"
@@ -39,7 +39,7 @@ package:
         cp "$img" "$out/$img"
     done
     {
-        printf 'The files in template/ are licensed under MIT-0 (second text), everything else under MIT (first text).\n\n'
+        printf 'The files in template/ are licensed under MIT-0 (second text), theme/ieee-ranges.csl under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), and everything else under MIT (first text).\n\n'
         cat LICENSE
         printf '\n---\n\n'
         cat .github/LICENSE-MIT-0
