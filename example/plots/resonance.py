@@ -4,24 +4,18 @@
 # ///
 """Resonance curves for the showcase report, drawn in the theme's matplotlib style."""
 
-import logging
+import sys
 from pathlib import Path
 
-from matplotlib import font_manager
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter
 import numpy as np
-
-# Libertinus Math ships Regular only, so bold math just falls back to it; the warning is noise.
-logging.getLogger("matplotlib.font_manager").addFilter(
-    lambda record: "Failed to find font weight" not in record.msg
-)
+from matplotlib.ticker import FuncFormatter
 
 root = next(p for p in Path(__file__).resolve().parents if (p / "theme" / "cycler.mplstyle").exists())
-for pattern in ("*.otf", "*.ttf"):
-    for font in (root / "fonts").glob(pattern):
-        font_manager.fontManager.addfont(font)
-plt.style.use(root / "theme" / "cycler.mplstyle")
+sys.path.insert(0, str(root / "theme"))
+from cycler_plot import setup
+
+page = setup()
 
 f = np.linspace(0.8, 1.2, 1000)
 # The showcase also builds in Finnish, which wants its own labels and decimal commas.
@@ -35,11 +29,10 @@ for suffix, xlabel, comma in (("", "Frequency", False), ("-fi", "Taajuus", True)
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}".replace(".", ",")))
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
     ax.legend()
-    fig.savefig(
+    page.save(
+        fig,
         Path(__file__).with_name(f"resonance{suffix}.svg"),
-        # Date stays out so an unchanged plot gives an unchanged file.
         metadata={
-            "Date": None,
             "Title": "Resonance curves",
             "Description": "|S21| of a resonator for Q = 10, 30 and 100",
             "Keywords": ["resonance", "quality factor", "S-parameters"],

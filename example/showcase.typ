@@ -151,7 +151,7 @@
 ]
 
 #figure(
-  image(tr("plots/resonance.svg", "plots/resonance-fi.svg"), width: 100%),
+  image(tr("plots/resonance.svg", "plots/resonance-fi.svg")),
   caption: tr[
     Transmission through a resonator for three quality factors, drawn with
     `example/plots/resonance.py`.

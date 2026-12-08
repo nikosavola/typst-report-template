@@ -12,7 +12,7 @@ font.family: serif
 font.serif: Libertinus Serif, DejaVu Serif, serif
 font.sans-serif: Montserrat, Roboto, DejaVu Sans, sans-serif
 font.monospace: Roboto Mono, DejaVu Sans Mono, monospace
-font.size: 10
+font.size: 8  # 11 pt once the figure is scaled up to the text width, see figure.figsize
 
 # Libertinus Math has upright glyphs only, so italic and bold come from Libertinus Serif.
 mathtext.fontset: custom
@@ -30,30 +30,36 @@ axes.labelcolor: 1a1a1a
 xtick.color: 4d4d4d
 ytick.color: 4d4d4d
 axes.edgecolor: 1a1a1a
-axes.linewidth: 0.9
+axes.linewidth: 0.8
 axes.xmargin: 0
 axes.grid: true
 axes.spines.top: false
 axes.spines.right: false
 grid.alpha: 0.3
 grid.linestyle: --
-grid.linewidth: 0.6
+grid.linewidth: 0.5
 
-lines.linewidth: 1.6
-lines.markersize: 5
+lines.linewidth: 1.1
+lines.markersize: 3
 lines.dashed_pattern: 3.7, 2.0
 lines.dash_capstyle: round
 lines.dash_joinstyle: round
 
 legend.frameon: false
-legend.fontsize: 9
+legend.fontsize: 7
+xtick.labelsize: 7
+ytick.labelsize: 7
 
-figure.figsize: 6.3, 3.2  # the A4 text width, so labels match the body text at width: 100%
-figure.autolayout: true
+# 8/11 of the 162 mm A4 text width. Placed at width: 100% the figure grows by 11/8, so 8 pt text
+# becomes the 11 pt body size and lines and markers grow with it.
+figure.figsize: 4.64, 2.36
+figure.constrained_layout.use: true
 
 # Transparent SVG, so the figure sits on any page or callout background
 savefig.format: svg
 savefig.transparent: true
-savefig.bbox: tight
+savefig.bbox: standard  # a tight box changes the width, and so the scale Typst applies
+savefig.dpi: 600  # rasterized artists still land near 440 dpi on the page
+pdf.fonttype: 42  # TrueType in PDFs, so the text stays text
 svg.fonttype: none  # keep text as <text>, so it stays selectable once Typst embeds the figure
 svg.hashsalt: cycler  # stable element ids, so an unchanged plot gives an unchanged file

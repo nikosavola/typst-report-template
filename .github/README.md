@@ -96,13 +96,30 @@ Typst bundles Libertinus Serif, the body font. A Copier project vendors the rest
 and the document still builds. For a document that needs no extra fonts, pass `sans-font: "Libertinus Serif"`,
 `mono-font: "DejaVu Sans Mono"` and `math-font: "New Computer Modern Math"`.
 
+## Figures
+
+Matplotlib figures are drawn with 8 pt text on a canvas 8/11 of the 162 mm text width, so `width: 100%` scales them up
+to 11 pt text, the body size. The style saves with the standard bounding box, since a tight box would change the width
+and with it the scale.
+[`theme/cycler_plot.py`](https://github.com/nikosavola/typst-report-template/blob/main/theme/cycler_plot.py) registers
+the fonts, applies the style and returns a `Page`. `page.width(0.7)` gives the figure width for 70% of the text width,
+and `page.save(fig, path)` writes an SVG that declares its size on the page, so `image("plot.svg")` needs no width at
+all. Pass `body_pt` or `text_width_mm` to `setup()` if the report uses another font size or margins.
+[`example/plots/resonance.py`](https://github.com/nikosavola/typst-report-template/blob/main/example/plots/resonance.py)
+uses it.
+
+For CeTZ drawings, import `cycle` and `ink` from the theme for the same colors, size labels in `em` so they follow the
+body text, and set the canvas unit from the space available, as in
+`layout(size => cetz.canvas(length: size.width / 16, body))` for a drawing 16 units wide, so it fills the column at any
+text width.
+
 ## More in the repo
 
 - [`example/showcase.typ`](https://github.com/nikosavola/typst-report-template/blob/main/example/showcase.typ) walks
   through everything the style does. In the repo, `just build` builds it, and CI publishes it to
   [GitHub Pages](https://nikosavola.github.io/typst-report-template/).
 - [`theme/cycler.mplstyle`](https://github.com/nikosavola/typst-report-template/blob/main/theme/cycler.mplstyle) is a
-  matplotlib style with the same colors and fonts, sized to the text width.
+  matplotlib style with the same colors and fonts. See [Figures](#figures).
 - A Typst skill for coding agents comes as a git submodule under `.agents/`, which `just agent-skills` sets up.
 
 See [CONTRIBUTING.md](https://github.com/nikosavola/typst-report-template/blob/main/CONTRIBUTING.md) to help out.
