@@ -313,8 +313,8 @@
   set heading(numbering: numbering)
   show heading: set text(font: sans-font, weight: "regular", fill: heading-color)
   show heading: set block(above: 1.6em, below: 0.9em)
-  show heading.where(level: 1): set text(size: 1.75em)
-  show heading.where(level: 2): set text(size: 1.3em)
+  show heading.where(level: 1): set text(size: 1.3em)
+  show heading.where(level: 2): set text(size: 1.1em)
   show heading.where(level: 3): set text(size: 1.05em, weight: "medium")
   show heading.where(level: 1): it => {
     if by-section-state.get() and it.numbering != none {
