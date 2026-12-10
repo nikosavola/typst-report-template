@@ -24,7 +24,11 @@ This report is typeset with Typst @typst. #todo[Write the introduction.]
 
 #lorem(50)
 
-$ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:gap>
+#math.equation(
+  alt: "Delta of L equals the square root of alpha times one over the square root of L minus one over the square root of L zero, squared, plus two times g tilde, squared",
+  block: true,
+  $ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $,
+) <eq:gap>
 
 @eq:gap gives the gap as a function of length.
 
@@ -33,7 +37,7 @@ $ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:
 #figure(
   table(
     columns: 3,
-    table.header[$L$][$Delta$][Note],
+    table.header[#math.equation(alt: "L", $L$)][#math.equation(alt: "Delta", $Delta$)][Note],
     [1], [0.42], [measured],
     [2], [0.37], [fitted],
   ),

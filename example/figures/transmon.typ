@@ -1,7 +1,7 @@
 // A transmon: its circuit, and the anharmonic levels of its cosine potential.
 #import "@preview/cetz:0.5.2"
 #import "@preview/physica:0.9.8": hbar, ket
-#import "../../theme/cycler.typ": cycle, ink, ink-light, text-color
+#import "../../theme/cycler.typ": cycle, eq, ink, ink-light, text-color
 #import "../lang.typ": tr
 
 // Phase in radians to cm, and energy in units of E_J to cm.
@@ -31,13 +31,13 @@
   line((0.25, 2.02), (1.05, 2.02), stroke: 2pt + c)
   line((0.25, 1.78), (1.05, 1.78), stroke: 2pt + c)
   line((0.65, 1.78), (0.65, bottom), stroke: 1.2pt + c)
-  label((0.65, 0.05), text(fill: text-color(c), $C_Sigma$))
+  label((0.65, 0.05), text(fill: text-color(c), eq("C sub Sigma", $C_Sigma$)))
   let j = cycle.red
   line((1.95, top), (1.95, 2.25), stroke: 1.2pt + j)
   line((1.6, 2.25), (2.3, 1.55), stroke: 1.5pt + j)
   line((2.3, 2.25), (1.6, 1.55), stroke: 1.5pt + j)
   line((1.95, 1.55), (1.95, bottom), stroke: 1.2pt + j)
-  label((1.95, 0.05), text(fill: text-color(j), $E_J$))
+  label((1.95, 0.05), text(fill: text-color(j), eq("E sub J", $E_J$)))
   label((1.3, 4.0), tr[Circuit][Piiri])
 
   line((3.0, 1.9), (3.8, 1.9), stroke: 1pt + ink-light, mark: (end: "stealth", fill: ink-light))
@@ -58,7 +58,7 @@
     end: "stealth",
     fill: ink-light,
   ))
-  label(at(calc.pi + 0.3, 0), $phi$, anchor: "west")
+  label(at(calc.pi + 0.3, 0), eq("phi", $phi$), anchor: "west")
   line(..parabola, stroke: (paint: cycle.grey, thickness: 0.9pt, dash: "dashed"))
   line(..well, stroke: 1.6pt + ink)
   for i in range(4) {
@@ -66,7 +66,11 @@
     let phi = calc.acos(1 - e).rad()
     let col = level-colors.at(i)
     line(at(-phi, e), at(phi, e), stroke: 1.5pt + col)
-    label(at(phi + 0.12, e), text(fill: text-color(col), ket(str(i))), anchor: "west")
+    label(
+      at(phi + 0.12, e),
+      text(fill: text-color(col), eq("ket " + str(i), $ket(#str(i))$)),
+      anchor: "west",
+    )
   }
   // Transition arrows, offset so they don't sit on the axis of symmetry.
   for (i, dx) in ((0, -0.2), (1, -0.2)) {
@@ -78,11 +82,11 @@
     )
     label(
       at(dx - 0.08, (level(i) + level(i + 1)) / 2),
-      $omega_#(str(i) + str(i + 1))$,
+      eq("omega " + str(i) + str(i + 1), $omega_#(str(i) + str(i + 1))$),
       anchor: "east",
     )
   }
-  label(at(0, 2.2), tr[Potential][Potentiaali] + [ $-E_J cos phi$])
+  label(at(0, 2.2), tr[Potential][Potentiaali] + [ #eq("minus E sub J cosine phi", $-E_J cos phi$)])
 
   // Callout: the anharmonicity that makes the lowest two levels a qubit.
   let bx = x0 + calc.pi * sx + 1.0
@@ -99,5 +103,8 @@
       Epäharmonisuus
     ]),
   )
-  content((bx + 2.1, 1.6), text(size: 0.85em, $omega_12 - omega_01 approx -E_C \/ hbar$))
+  content((bx + 2.1, 1.6), text(size: 0.85em, eq(
+    "omega twelve minus omega zero one is approximately minus E sub C over hbar",
+    $omega_12 - omega_01 approx -E_C \/ hbar$,
+  )))
 })

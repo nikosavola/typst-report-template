@@ -143,6 +143,9 @@
 /// Bold upright vector.
 #let vb(x) = math.bold(math.upright(x))
 
+/// An equation with the alternative text that PDF/A-2a requires: `#eq("E sub J", $E_J$)`.
+#let eq(alt, body, ..args) = math.equation(alt: alt, body, ..args)
+
 /// A small highlighted note for drafts, e.g. `#todo[check this]`. Search for it before handing in.
 #let todo(body) = box(
   fill: cycle.yellow.transparentize(40%),
@@ -401,8 +404,9 @@
     },
   )
   // After the raw-block styling, so a mermaid fence becomes a diagram rather than a code panel.
-  // Through `mermaid`, so both look the same and a broken diagram fails the build.
-  show raw.where(lang: "mermaid", block: true): it => mermaid(it.text, width: 100%)
+  // Through `mermaid`, so both look the same and a broken diagram fails the build. A fence has no
+  // place for a description, so its source stands in as the alt text PDF/A-2a needs.
+  show raw.where(lang: "mermaid", block: true): it => mermaid(it.text, width: 100%, alt: it.text)
 
   show quote.where(block: true): it => context block(
     width: 100%,

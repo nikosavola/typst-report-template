@@ -59,7 +59,8 @@ package-check: package
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
     typst init --package-path "$root" "@preview/$name:$version" "$tmp/report"
-    typst compile --package-path "$root" --font-path fonts "$tmp/report/main.typ" "$tmp/report.pdf"
+    typst compile --package-path "$root" --font-path fonts --pdf-standard {{ PDF_STANDARD }} \
+        "$tmp/report/main.typ" "{{ BUILD_DIR }}/package-check.pdf"
     if command -v typst-package-check >/dev/null; then
         # Run from a directory named packages, which is what the tool expects.
         (cd "$root" && typst-package-check check --offline "@preview/$name:$version")

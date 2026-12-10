@@ -29,7 +29,7 @@ just build
 
 Copier asks for a layout (homework or report), title, author, course, language (English or Finnish) and font style, and
 `uvx copier update` later pulls in template fixes without touching your text. `just --list` shows the recipes: `build`,
-`watch`, `preview`, `site` for GitHub Pages, `plots`, `check-pdf` for PDF/A, and more.
+`watch`, `preview`, `site` for GitHub Pages, `plots`, `check-pdf` for PDF/A-2a, and more.
 
 To use only the style, copy [`theme/cycler.typ`](../theme/cycler.typ) and
 [`theme/ieee-ranges.csl`](../theme/ieee-ranges.csl) next to your document and import it from there. It imports
@@ -84,6 +84,7 @@ To use only the style, copy [`theme/cycler.typ`](../theme/cycler.typ) and
 - `mermaid("..")` and `mermaid-profile`: a [Mermaid](https://mermaid.js.org) diagram in the cycle colors, also from a
   `mermaid` code block.
 - `pd(f, x, n: 2)`, `dv(f, x)`, `dd` and `vb(F)`: math helpers from the LaTeX preamble this style grew out of.
+- `eq(alt, $..$)`: an equation with the alternative text PDF/A-2a requires, e.g. `#eq("E sub J", $E_J$)`.
 - `cycle`, `cycle-color(n)`, `stripe()`: the six colors by name, color `n` with wrap-around, and a stripe of all six.
 - `section-color()` and `text-color(c)`: the current section's color, and a cycle color darkened to read as text.
 
@@ -99,6 +100,13 @@ is no browser or Node.js dependency. [subpar](https://typst.app/universe/package
 [zero](https://typst.app/universe/package/zero) for numbers, units and aligned table columns, and
 [physica](https://typst.app/universe/package/physica) for derivatives and Dirac notation pair well with it; import
 physica after the style so its `dv`, `dd` and `vb` replace the style's simpler ones.
+
+## PDF/A-2a
+
+`just build` produces PDF 1.7 / PDF/A-2a, the accessible archival conformance level: the file is tagged, self-contained
+and carries XMP metadata. That level requires a description for every image and equation, so give images `alt:` and
+equations `#eq("..", $..$)`. A missing description stops the build, and `just check-pdf` validates the compiled PDF with
+veraPDF; CI runs the same check.
 
 ## Fonts
 

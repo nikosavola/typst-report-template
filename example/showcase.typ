@@ -155,7 +155,13 @@
 ]
 
 #figure(
-  image(tr("plots/resonance.svg", "plots/resonance-fi.svg")),
+  image(
+    tr("plots/resonance.svg", "plots/resonance-fi.svg"),
+    alt: tr(
+      "Transmission through a resonator against frequency, for quality factors of 10, 30 and 100",
+      "Resonaattorin läpäisy taajuuden funktiona hyvyysluvuilla 10, 30 ja 100",
+    ),
+  ),
   caption: tr[
     Transmission through a resonator for three quality factors, drawn with
     `example/plots/resonance.py`.
@@ -234,6 +240,10 @@
             "Lähteet" : 10
           ```,
         ).text,
+        alt: tr(
+          "Pie chart of where the time goes in a report: writing 45 percent, figures 25, formatting 20, references 10",
+          "Piirakkakaavio raportin ajankäytöstä: kirjoittaminen 45 prosenttia, kuvat 25, muotoilu 20, lähteet 10",
+        ),
       ),
       caption: tr[Where the time goes.][Mihin aika kuluu.],
     ) <fig:pie>
@@ -270,6 +280,10 @@
       ```,
     ).text,
     width: 70%,
+    alt: tr(
+      "Flowchart of how homework gets done: a problem is attempted, and if it is not solved one thinks harder and tries again before writing it up",
+      "Vuokaavio kotitehtävän tekemisestä: ongelmaa yritetään, ja jos se ei ratkea, mietitään lisää ja yritetään uudelleen ennen kirjoittamista auki",
+    ),
   ),
   caption: tr[How homework gets done.][Näin kotitehtävät tehdään.],
 ) <fig:flow>
@@ -290,11 +304,13 @@
 #figure(
   transmon,
   caption: tr[
-    A transmon: a Josephson junction $E_J$ shunted by a capacitance $C_Sigma$ (left) has a cosine
+    A transmon: a Josephson junction #eq("E sub J", $E_J$) shunted by a capacitance
+    #eq("C sub Sigma", $C_Sigma$) (left) has a cosine
     potential whose levels get closer together going up (right), unlike those of the harmonic
     approximation (dashed). The lowest two levels form the qubit.
   ][
-    Transmoni: kapasitanssilla $C_Sigma$ shuntatulla Josephson-liitoksella $E_J$ (vasemmalla) on
+    Transmoni: kapasitanssilla #eq("C sub Sigma", $C_Sigma$) shuntatulla Josephson-liitoksella
+    #eq("E sub J", $E_J$) (vasemmalla) on
     kosinipotentiaali, jonka tasot tihenevät ylöspäin (oikealla), toisin kuin harmonisen
     approksimaation (katkoviiva) tasot. Kaksi alinta tasoa muodostavat kubitin.
   ],
@@ -441,19 +457,31 @@
   Matematiikan fontti on leipätekstiin sopiva Libertinus Math.
 ]
 
-$ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:gap>
+#eq(
+  "Delta of L equals the square root of alpha times one over the square root of L minus one over the square root of L zero, squared, plus two times g tilde, squared",
+  block: true,
+  $ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $,
+) <eq:gap>
 
 #tr[
   #link("https://typst.app/universe/package/physica")[physica] adds the notation physics needs:
-  derivatives like $dv(y, t)$ and $pdv(f, x, 2)$, bold vectors $vb(F) = m vb(a)$, $grad$, $curl$
+  derivatives like #eq("d v of y with respect to t", $dv(y, t)$) and
+  #eq("second partial derivative of f with respect to x", $pdv(f, x, 2)$), bold vectors
+  #eq("bold F equals m bold a", $vb(F) = m vb(a)$), #eq("gradient", $grad$), #eq("curl", $curl$)
   and Dirac notation, so that
 ][
   #link("https://typst.app/universe/package/physica")[physica] tuo fysiikan tarvitsemat
-  merkinnät: derivaatat kuten $dv(y, t)$ ja $pdv(f, x, 2)$, lihavoidut vektorit $vb(F) = m vb(a)$,
-  $grad$, $curl$ ja Diracin merkinnän, joten
+  merkinnät: derivaatat kuten #eq("d v of y with respect to t", $dv(y, t)$) ja
+  #eq("second partial derivative of f with respect to x", $pdv(f, x, 2)$), lihavoidut vektorit
+  #eq("bold F equals m bold a", $vb(F) = m vb(a)$), #eq("gradient", $grad$), #eq("curl", $curl$)
+  ja Diracin merkinnän, joten
 ]
 
-$ dv(vb(p), t) = vb(F), quad pdv(u, t) = c^2 pdv(u, x, 2). $ <eq:wave>
+#eq(
+  "d bold p by d t equals bold F, and the second partial derivative of u with respect to t equals c squared times the second partial derivative of u with respect to x",
+  block: true,
+  $ dv(vb(p), t) = vb(F), quad pdv(u, t) = c^2 pdv(u, x, 2). $,
+) <eq:wave>
 
 #tr[
   The theme's own `pd`, `dv`, `dd` and `vb` cover the basics without it; importing physica after
@@ -463,10 +491,14 @@ $ dv(vb(p), t) = vb(F), quad pdv(u, t) = c^2 pdv(u, x, 2). $ <eq:wave>
   physica korvaa ne. Monirivinen yhtälö tasataan `&`-merkin kohdalta, ja se saa yhden numeron:
 ]
 
-$
-   div vb(E) & = rho / epsilon_0, &  quad div vb(B) & = 0, \
-  curl vb(E) & = -pdv(vb(B), t),  & quad curl vb(B) & = mu_0 vb(J) + mu_0 epsilon_0 pdv(vb(E), t).
-$ <eq:maxwell>
+#eq(
+  "Maxwell's equations: divergence of bold E equals rho over epsilon zero, divergence of bold B equals zero, curl of bold E equals minus the partial derivative of bold B with respect to t, and curl of bold B equals mu zero bold J plus mu zero epsilon zero times the partial derivative of bold E with respect to t",
+  block: true,
+  $
+     div vb(E) & = rho / epsilon_0, &  quad div vb(B) & = 0, \
+    curl vb(E) & = -pdv(vb(B), t),  & quad curl vb(B) & = mu_0 vb(J) + mu_0 epsilon_0 pdv(vb(E), t).
+  $,
+) <eq:maxwell>
 
 #tr[
   Matrices and cases need no extra packages, and an equation can opt out of numbering:
@@ -474,12 +506,15 @@ $ <eq:maxwell>
   Matriisit ja tapauserottelut eivät tarvitse lisäpaketteja, ja yhtälön voi jättää numeroimatta:
 ]
 
-#math.equation(block: true, numbering: none)[
+#eq(
+  "H is a two by two matrix with epsilon and Delta on the diagonal and Delta and minus epsilon off it, and theta of x is one if x is at least zero, otherwise zero",
+  block: true,
+  numbering: none,
   $
     H = mat(epsilon, Delta; Delta, -epsilon), quad
     theta(x) = cases(1 & #tr("if", "kun") x >= 0, 0 & #tr("otherwise", "muulloin"))
-  $
-]
+  $,
+)
 
 #tr[
   @eq:gap, @eq:wave and @eq:maxwell are referenced like any figure, and citations use the IEEE
@@ -493,7 +528,11 @@ $ <eq:maxwell>
 
 #tr[A state evolves under the Schrödinger equation,][Tila kehittyy Schrödingerin yhtälön mukaan,]
 
-$ i hbar pdv(, t) ket(psi(t)) = hat(H) ket(psi(t)), $ <eq:schrodinger>
+#eq(
+  "i hbar times the partial derivative with respect to t of ket psi of t equals H hat ket psi of t",
+  block: true,
+  $ i hbar pdv(, t) ket(psi(t)) = hat(H) ket(psi(t)), $,
+) <eq:schrodinger>
 
 #grid(
   columns: (1fr, auto),
@@ -503,60 +542,85 @@ $ i hbar pdv(, t) ket(psi(t)) = hat(H) ket(psi(t)), $ <eq:schrodinger>
     #set par(first-line-indent: 0em)
     #tr[
       and a qubit state is a superposition of the two basis states, normalised so that
-      $braket(psi) = 1$:
+      #eq("inner product of psi with itself equals one", $braket(psi) = 1$):
     ][
-      ja kubitin tila on kahden kantatilan superpositio, normitettuna niin, että $braket(psi) = 1$:
+      ja kubitin tila on kahden kantatilan superpositio, normitettuna niin, että
+      #eq("inner product of psi with itself equals one", $braket(psi) = 1$):
     ]
 
-    $ ket(psi) = cos theta / 2 ket(0) + e^(i phi) sin theta / 2 ket(1). $ <eq:qubit>
+    #eq(
+      "ket psi equals cosine of theta over two ket zero plus e to the i phi sine of theta over two ket one",
+      block: true,
+      $ ket(psi) = cos theta / 2 ket(0) + e^(i phi) sin theta / 2 ket(1). $,
+    ) <eq:qubit>
 
     #tr[
-      The angles place the state on the Bloch sphere of @fig:bloch, with $ket(0)$ and $ket(1)$ at
-      the poles.
+      The angles place the state on the Bloch sphere of @fig:bloch, with #eq("ket zero", $ket(0)$)
+      and #eq("ket one", $ket(1)$) at the poles.
     ][
-      Kulmat sijoittavat tilan @fig:bloch[kuvan] Blochin pallolle, jonka napoina ovat $ket(0)$ ja
-      $ket(1)$.
+      Kulmat sijoittavat tilan @fig:bloch[kuvan] Blochin pallolle, jonka napoina ovat
+      #eq("ket zero", $ket(0)$) ja #eq("ket one", $ket(1)$).
     ]
   ],
   [#figure(bloch(), caption: tr[The Bloch sphere.][Blochin pallo.]) <fig:bloch>],
 )
 
 #tr[
-  A transmon coupled to a resonator mode $a$ is described by the Jaynes--Cummings Hamiltonian
+  A transmon coupled to a resonator mode #eq("a", $a$) is described by the Jaynes--Cummings
+  Hamiltonian
 ][
-  Resonaattorimoodiin $a$ kytkettyä transmonia kuvaa Jaynesin--Cummingsin hamiltoniaani
+  Resonaattorimoodiin #eq("a", $a$) kytkettyä transmonia kuvaa Jaynesin--Cummingsin hamiltoniaani
 ]
 
-$
-  hat(H)_"JC" = hbar omega_r a^dagger a + (hbar omega_q) / 2 sigma_z
-  + hbar g (a^dagger sigma_- + a sigma_+),
-$ <eq:jc>
+#eq(
+  "H sub JC equals hbar omega r a dagger a plus hbar omega q over two sigma z plus hbar g times a dagger sigma minus plus a sigma plus",
+  block: true,
+  $
+    hat(H)_"JC" = hbar omega_r a^dagger a + (hbar omega_q) / 2 sigma_z
+    + hbar g (a^dagger sigma_- + a sigma_+),
+  $,
+) <eq:jc>
 
 #tr[
-  where $sigma_plus.minus$ raise and lower the qubit and $[a, a^dagger] = 1$. Far from resonance,
-  with detuning $Delta = omega_q - omega_r >> g$, the resonator frequency shifts by
-  $plus.minus chi = plus.minus g^2 \/ Delta$ depending on the qubit state, which is how the qubit
+  where #eq("sigma plus and sigma minus", $sigma_plus.minus$) raise and lower the qubit and
+  #eq("commutator of a and a dagger equals one", $[a, a^dagger] = 1$). Far from resonance,
+  with detuning #eq("Delta equals omega q minus omega r, much greater than g", $Delta = omega_q - omega_r >> g$),
+  the resonator frequency shifts by
+  #eq(
+    "plus or minus chi equals plus or minus g squared over Delta",
+    $plus.minus chi = plus.minus g^2 \/ Delta$,
+  )
+  depending on the qubit state, which is how the qubit
   is read out. Expectation values and matrix elements come straight from the notation:
 ][
-  missä $sigma_plus.minus$ nostavat ja laskevat kubitin tilaa ja $[a, a^dagger] = 1$. Kaukana
-  resonanssista, kun epäviritys $Delta = omega_q - omega_r >> g$, resonaattorin taajuus siirtyy
-  kubitin tilasta riippuen $plus.minus chi = plus.minus g^2 \/ Delta$, minkä avulla kubitti
+  missä #eq("sigma plus and sigma minus", $sigma_plus.minus$) nostavat ja laskevat kubitin tilaa ja
+  #eq("commutator of a and a dagger equals one", $[a, a^dagger] = 1$). Kaukana
+  resonanssista, kun epäviritys #eq("Delta equals omega q minus omega r, much greater than g", $Delta = omega_q - omega_r >> g$),
+  resonaattorin taajuus siirtyy
+  kubitin tilasta riippuen #eq("plus or minus chi equals plus or minus g squared over Delta", $plus.minus chi = plus.minus g^2 \/ Delta$),
+  minkä avulla kubitti
   luetaan. Odotusarvot ja matriisialkiot syntyvät suoraan merkinnöistä:
 ]
 
-$
-  expval(sigma_z) = abs(braket(0, psi))^2 - abs(braket(1, psi))^2 = cos theta, quad
-  mel(1, sigma_x, 0) = 1, quad
-  ketbra(psi) = 1 / 2 (bb(1) + vb(r) dot vb(sigma)).
-$
+#eq(
+  "expectation value of sigma z equals the absolute square of the inner product of zero and psi minus the absolute square of the inner product of one and psi, which equals cosine theta; the matrix element of sigma x between one and zero equals one; and the projector onto psi equals one half times the identity plus bold r dot bold sigma",
+  block: true,
+  $
+    expval(sigma_z) = abs(braket(0, psi))^2 - abs(braket(1, psi))^2 = cos theta, quad
+    mel(1, sigma_x, 0) = 1, quad
+    ketbra(psi) = 1 / 2 (bb(1) + vb(r) dot vb(sigma)).
+  $,
+)
 
 #tr[
   #link("https://typst.app/universe/package/zero")[zero] sets the measured values, as in
-  @tab:transmon: `ztable` aligns each column at the decimal point and the $plus.minus$, and
+  @tab:transmon: `ztable` aligns each column at the decimal point and the
+  #eq("plus or minus", $plus.minus$), and
   quantities like #quan[5.212 GHz] or #zi.us(48.2) keep a thin space before the unit.
 ][
   #link("https://typst.app/universe/package/zero")[zero] latoo mitatut arvot, kuten
-  @tab:transmon[taulukossa]: `ztable` tasaa sarakkeet desimaalierottimen ja $plus.minus$-merkin
+  @tab:transmon[taulukossa]: `ztable` tasaa sarakkeet desimaalierottimen ja
+  #eq("plus or minus", $plus.minus$)-merkin
   kohdalta, ja suureissa kuten #quan[5.212 GHz] tai #zi.us(48.2) on kapea väli ennen yksikköä.
 ]
 
@@ -570,27 +634,27 @@ $
       ([Suure], [Symboli], [Arvo], [Yksikkö]),
     )),
     tr[Qubit frequency][Kubitin taajuus],
-    $omega_q \/ 2 pi$,
+    eq("omega q over 2 pi", $omega_q \/ 2 pi$),
     [5.2124+-0.0003],
     [GHz],
     tr[Resonator frequency][Resonaattorin taajuus],
-    $omega_r \/ 2 pi$,
+    eq("omega r over 2 pi", $omega_r \/ 2 pi$),
     [7.0436+-0.0001],
     [GHz],
     tr[Coupling][Kytkentä],
-    $g \/ 2 pi$,
+    eq("g over 2 pi", $g \/ 2 pi$),
     [84.1+-0.9],
     [MHz],
     tr[Dispersive shift][Dispersiivinen siirtymä],
-    $chi \/ 2 pi$,
+    eq("chi over 2 pi", $chi \/ 2 pi$),
     [-4.10+-0.05],
     [MHz],
     tr[Relaxation time][Relaksaatioaika],
-    $T_1$,
+    eq("T one", $T_1$),
     [48.2+-1.6],
     [µs],
     tr[Coherence time][Koherenssiaika],
-    $T_2^*$,
+    eq("T two star", $T_2^*$),
     [31+-4],
     [µs],
   ),
@@ -612,33 +676,47 @@ $
 == #tr[Exercise 1][Tehtävä 1]
 
 #tr[
-  _A resonator has $f_0 = #quan[5 GHz]$ and $Q = 100$. What is its bandwidth?_
+  _A resonator has #eq("f zero equals 5 GHz", $f_0 = #quan[5 GHz]$) and #eq("Q equals 100", $Q = 100$).
+  What is its bandwidth?_
 
   The bandwidth is the resonance frequency over the quality factor,
 ][
-  _Resonaattorin $f_0 = #quan[5 GHz]$ ja $Q = 100$. Mikä on sen kaistanleveys?_
+  _Resonaattorin #eq("f zero equals 5 GHz", $f_0 = #quan[5 GHz]$) ja #eq("Q equals 100", $Q = 100$).
+  Mikä on sen kaistanleveys?_
 
   Kaistanleveys on resonanssitaajuus jaettuna hyvyysluvulla,
 ]
 
-$ Delta f = f_0 / Q = #quan[5 GHz] / 100. $
+#eq(
+  "Delta f equals f zero over Q, which is 5 GHz over 100",
+  block: true,
+  $ Delta f = f_0 / Q = #quan[5 GHz] / 100. $,
+)
 
-#callout(title: tr[Answer][Vastaus])[$Delta f = #quan[50 MHz]$.]
+#callout(title: tr[Answer][Vastaus])[
+  #eq("Delta f equals 50 MHz", $Delta f = #quan[50 MHz]$).
+]
 
 == #tr[Exercise 2][Tehtävä 2]
 
 #tr[
-  _Show that the curves in @fig:resonance fall to $1 \/ sqrt(2)$ at $f = f_0 (1 plus.minus 1 \/ 2Q)$._
+  _Show that the curves in @fig:resonance fall to #eq("one over the square root of two", $1 \/ sqrt(2)$) at
+  #eq("f equals f zero times one plus or minus one over two Q", $f = f_0 (1 plus.minus 1 \/ 2Q)$)._
 
-  Substituting $2 Q (f - f_0) \/ f_0 = plus.minus 1$ into the Lorentzian gives
+  Substituting #eq("two Q times f minus f zero over f zero equals plus or minus one", $2 Q (f - f_0) \/ f_0 = plus.minus 1$) into the Lorentzian gives
 ][
-  _Osoita, että @fig:resonance[kuvan] käyrät laskevat arvoon $1 \/ sqrt(2)$, kun
-  $f = f_0 (1 plus.minus 1 \/ 2Q)$._
+  _Osoita, että @fig:resonance[kuvan] käyrät laskevat arvoon
+  #eq("one over the square root of two", $1 \/ sqrt(2)$), kun
+  #eq("f equals f zero times one plus or minus one over two Q", $f = f_0 (1 plus.minus 1 \/ 2Q)$)._
 
-  Sijoittamalla $2 Q (f - f_0) \/ f_0 = plus.minus 1$ Lorentzin käyrään saadaan
+  Sijoittamalla #eq("two Q times f minus f zero over f zero equals plus or minus one", $2 Q (f - f_0) \/ f_0 = plus.minus 1$) Lorentzin käyrään saadaan
 ]
 
-$ abs(S_21) = 1 / sqrt(1 + (plus.minus 1)^2) = 1 / sqrt(2). $
+#eq(
+  "the absolute value of S two one equals one over the square root of one plus plus or minus one squared, which equals one over the square root of two",
+  block: true,
+  $ abs(S_21) = 1 / sqrt(1 + (plus.minus 1)^2) = 1 / sqrt(2). $,
+)
 
 #todo(tr[Check the sign convention.][Tarkista etumerkkikäytäntö.])
 

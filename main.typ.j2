@@ -30,7 +30,11 @@
 
 #lorem(60)
 
-$ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:gap>
+#eq(
+  "Delta of L equals the square root of alpha times one over the square root of L minus one over the square root of L zero, squared, plus two times g tilde, squared",
+  block: true,
+  $ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $,
+) <eq:gap>
 
 The gap in @eq:gap is typeset with Typst @typst.
 
@@ -41,7 +45,7 @@ The gap in @eq:gap is typeset with Typst @typst.
 #figure(
   table(
     columns: 3,
-    table.header[$L$][$Delta$][Note],
+    table.header[#eq("L", $L$)][#eq("Delta", $Delta$)][Note],
     [1], [0.42], [measured],
     [2], [0.37], [fitted],
   ),
@@ -60,7 +64,11 @@ This report is typeset with Typst @typst. #todo[Write the introduction.]
 
 #lorem(50)
 
-$ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:gap>
+#eq(
+  "Delta of L equals the square root of alpha times one over the square root of L minus one over the square root of L zero, squared, plus two times g tilde, squared",
+  block: true,
+  $ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $,
+) <eq:gap>
 
 @eq:gap gives the gap as a function of length.
 
@@ -69,7 +77,7 @@ $ Delta(L) = sqrt(alpha (1 / sqrt(L) - 1 / sqrt(L_0))^2 + (2 tilde(g))^2) $ <eq:
 #figure(
   table(
     columns: 3,
-    table.header[$L$][$Delta$][Note],
+    table.header[#eq("L", $L$)][#eq("Delta", $Delta$)][Note],
     [1], [0.42], [measured],
     [2], [0.37], [fitted],
   ),

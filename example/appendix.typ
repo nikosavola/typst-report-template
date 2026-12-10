@@ -45,7 +45,12 @@
   table(
     columns: 4,
     align: right,
-    table.header([$L$ (mm)], [$Delta$ (GHz)], [$Delta - Delta_infinity$ (MHz)], tr[Run][Ajo]),
+    table.header(
+      [#eq("L", $L$) (mm)],
+      [#eq("Delta", $Delta$) (GHz)],
+      [#eq("Delta minus Delta infinity", $Delta - Delta_infinity$) (MHz)],
+      tr[Run][Ajo],
+    ),
     ..range(1, 46)
       .map(i => {
         let l = i / 3
