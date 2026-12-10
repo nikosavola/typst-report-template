@@ -11,8 +11,8 @@ DOC := env("DOC", if path_exists("main.typ") == "true" { "main.typ" } else { "ex
 BUILD_DIR := "build"
 DOC_NAME := file_stem(DOC)
 SITE_PDF := env("SITE_PDF", DOC_NAME + ".pdf")
-# PDF/A-2b is built on PDF 1.7: embedded fonts, XMP metadata, archivable.
-PDF_STANDARD := env("PDF_STANDARD", "1.7,a-2b")
+# PDF/A-2a is built on PDF 1.7: embedded fonts, XMP metadata, tagged and accessible.
+PDF_STANDARD := env("PDF_STANDARD", "1.7,a-2a")
 VERAPDF := "verapdf/cli@sha256:d5ee329657cf9bc4b2400392dd54c7d0a0ce9980ff6fa2da5590eebeec007cdb"
 SITE_TITLE := env("SITE_TITLE", DOC_NAME)
 FMT_PATHS := "theme " + DOC + (if path_exists("example") == "true" { " example" } else { "" }) + (if path_exists("template") == "true" { " template" } else { "" })
@@ -41,10 +41,15 @@ watch:
 preview: build
     typst compile --root . --font-path fonts {{ DOC }} {{ BUILD_DIR }}/preview-{0p}.png --format png --ppi 150
 
-# Validate the PDF against PDF/A-2b with veraPDF (needs Docker)
+# Validate the PDF against PDF/A-2a with veraPDF (needs Docker)
 [group('build')]
 check-pdf: build
-    docker run --rm -v "$PWD/{{ BUILD_DIR }}":/data {{ VERAPDF }} --flavour 2b --format text /data/{{ DOC_NAME }}.pdf
+    docker run --rm -v "$PWD/{{ BUILD_DIR }}":/data {{ VERAPDF }} --flavour 2a --format text /data/{{ DOC_NAME }}.pdf
+
+# Validate one PDF in build/ against PDF/A-2a (needs Docker)
+[group('build')]
+check-pdf-file file:
+    docker run --rm -v "$PWD/{{ BUILD_DIR }}":/data {{ VERAPDF }} --flavour 2a --format text /data/{{ file }}
 
 # Build the PDF plus an index.html that shows it, for GitHub Pages
 [group('build')]
